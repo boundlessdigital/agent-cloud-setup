@@ -310,8 +310,8 @@ register_mcp() {
   [ -s "$file" ] || echo '{}' > "$file"
   jq --arg name "$name" --argjson entry "$json" '.mcpServers[$name] = $entry' "$file" > "$file.tmp" && mv "$file.tmp" "$file"
 }
-register_mcp meraki-docs '{"type":"http","url":"https://meraki.documentation.mcp.boundlessdigital.ai/mcp","headers":{"Authorization":"Bearer ${MERAKI_DOCS_MCP_TOKEN}"}}'
-register_mcp aws-compliance-rules '{"type":"http","url":"https://compliance.mcp.boundlessdigital.ai/mcp","headers":{"Authorization":"Bearer ${AWS_COMPLIANCE_RULES_MCP_TOKEN}"}}'
+register_mcp meraki-docs '{"type":"http","url":"https://mcp.boundlessdigital.ai/meraki-docs/mcp","headers":{"Authorization":"Bearer ${MERAKI_DOCS_MCP_TOKEN}"}}'
+register_mcp aws-compliance-rules '{"type":"http","url":"https://mcp.boundlessdigital.ai/cloud-compliance-rules/mcp","headers":{"Authorization":"Bearer ${AWS_COMPLIANCE_RULES_MCP_TOKEN}"}}'
 if [ -x "$HOME/.local/bin/awslabs.aws-documentation-mcp-server" ]; then
   register_mcp awslabs.aws-documentation-mcp-server "$(jq -nc --arg cmd "$HOME/.local/bin/awslabs.aws-documentation-mcp-server" '{type:"stdio",command:$cmd,args:[],env:{FASTMCP_LOG_LEVEL:"ERROR",AWS_DOCUMENTATION_PARTITION:"aws"}}')"
 fi
