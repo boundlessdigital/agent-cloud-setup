@@ -68,6 +68,10 @@ Both servers are served by Boundless's internal app at `https://mcp.boundlessdig
 2026-11-29; before, they ran on Railway). Their tokens come from the internal app's MCP section and start with `mcp_`;
 one token can cover both servers. An environment with limited network access must allow `mcp.boundlessdigital.ai`.
 
+**If your environment already has these variables:** setup and `cloud-update` keep their values, and tokens of the
+earlier Railway servers are refused at the new address. Get a token from the internal app's MCP section, put it in both
+`MERAKI_DOCS_MCP_TOKEN` and `AWS_COMPLIANCE_RULES_MCP_TOKEN` in the environment's settings, and start a new session.
+
 ## Day to day
 
 | Task | How |
