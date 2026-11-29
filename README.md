@@ -64,6 +64,10 @@ Setup registers these at user scope, so they're there in every repository. A rep
 
 Tokens stay in the environment's variables; the config only holds `${VAR}` references.
 
+Both servers are served by Boundless's internal app at `https://mcp.boundlessdigital.ai/<server id>/mcp` (since
+2026-11-29; before, they ran on Railway). Their tokens come from the internal app's MCP section and start with `mcp_`;
+one token can cover both servers. An environment with limited network access must allow `mcp.boundlessdigital.ai`.
+
 ## Day to day
 
 | Task | How |
