@@ -70,7 +70,10 @@ one token can cover both servers. An environment with limited network access mus
 
 **If your environment already has these variables:** setup and `cloud-update` keep their values, and tokens of the
 earlier Railway servers are refused at the new address. Get a token from the internal app's MCP section, put it in both
-`MERAKI_DOCS_MCP_TOKEN` and `AWS_COMPLIANCE_RULES_MCP_TOKEN` in the environment's settings, and start a new session.
+`MERAKI_DOCS_MCP_TOKEN` and `AWS_COMPLIANCE_RULES_MCP_TOKEN` in the environment's settings. The server addresses are
+written only when `setup.sh` runs, and its result is cached for about a week, so also edit the environment's setup
+script (adding a comment is enough) to make new sessions rebuild with the new addresses. Then start a new session. In a
+session that is already running, `cloud-update` rewrites the addresses, but the new token values reach only new sessions.
 
 ## Day to day
 
